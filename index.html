@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#07172f" />
+    <title>圣诞快乐</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <canvas id="snow" aria-hidden="true"></canvas>
+
+    <main class="scene">
+      <button class="wish" id="wishButton" type="button" aria-label="点亮圣诞树">
+        点亮圣诞树
+      </button>
+
+      <section class="tree-wrap" aria-label="一棵会发光的圣诞树">
+        <div class="star" aria-hidden="true"><span>★</span></div>
+        <div class="tree">
+          <div class="branch branch-1"></div>
+          <div class="branch branch-2"></div>
+          <div class="branch branch-3"></div>
+          <div class="branch branch-4"></div>
+          <div class="trunk"></div>
+          <div class="garland garland-1"></div>
+          <div class="garland garland-2"></div>
+          <div class="garland garland-3"></div>
+          <div class="lights" id="lights" aria-hidden="true"></div>
+        </div>
+        <div class="gift gift-red"></div>
+        <div class="gift gift-gold"></div>
+        <div class="gift gift-blue"></div>
+      </section>
+
+      <h1>Merry Christmas</h1>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,45 @@
+:root { --night: #07172f; --green: #167849; --green-dark: #0b5737; --gold: #ffd66b; }
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0; overflow: hidden; color: white;
+  font-family: "Trebuchet MS", "Microsoft YaHei", sans-serif;
+  background: radial-gradient(circle at 50% 76%, rgba(39, 103, 133, 0.42), transparent 24%),
+    linear-gradient(180deg, #07172f 0%, #10294d 65%, #07172f 100%);
+}
+canvas { position: fixed; inset: 0; width: 100%; height: 100%; }
+.scene { position: relative; z-index: 1; width: 100%; height: 100%; display: grid; place-items: center; perspective: 800px; }
+.wish {
+  position: absolute; top: clamp(18px, 5vh, 48px); border: 1px solid rgba(255,255,255,.46);
+  border-radius: 999px; padding: 11px 20px; color: white; background: rgba(255,255,255,.08);
+  font: 600 14px/1 "Microsoft YaHei", sans-serif; letter-spacing: .08em;
+  backdrop-filter: blur(8px); cursor: pointer; transition: 180ms ease;
+}
+.wish:hover { background: rgba(255,255,255,.16); transform: translateY(-2px); }
+.tree-wrap { position: relative; width: min(72vw,440px); height: min(72vh,650px); margin-top: 58px; filter: drop-shadow(0 26px 28px rgba(0,0,0,.28)); }
+.tree { position: absolute; left: 50%; bottom: 45px; width: 82%; height: 82%; transform: translateX(-50%); }
+.branch { position: absolute; left: 50%; transform: translateX(-50%); width: 100%; clip-path: polygon(50% 0,100% 100%,0 100%); background: linear-gradient(135deg,#1e9562,var(--green-dark)); border-radius: 8px; }
+.branch-1 { top: 8%; width: 34%; height: 27%; }
+.branch-2 { top: 22%; width: 54%; height: 32%; }
+.branch-3 { top: 39%; width: 74%; height: 34%; }
+.branch-4 { top: 55%; width: 94%; height: 36%; }
+.trunk { position: absolute; left: 50%; bottom: 0; width: 13%; height: 19%; transform: translateX(-50%); border-radius: 4px; background: linear-gradient(90deg,#61391f,#9a6640 55%,#52301d); }
+.star { position: absolute; z-index: 5; left: 50%; top: 1%; width: 74px; height: 74px; transform: translateX(-50%); display: grid; place-items: center; color: var(--gold); filter: drop-shadow(0 0 10px rgba(255,214,107,.65)); animation: twinkle 1.8s ease-in-out infinite alternate; }
+.star span { font-size: 76px; line-height: 1; }
+.garland { position: absolute; z-index: 3; left: 50%; height: 30px; border: 4px solid #f2d98e; border-top: 0; border-left-color: transparent; border-right-color: transparent; border-radius: 50%; transform: translateX(-50%) rotate(-2deg); opacity: .8; }
+.garland-1 { top: 29%; width: 43%; }
+.garland-2 { top: 47%; width: 64%; }
+.garland-3 { top: 67%; width: 82%; }
+.lights { position: absolute; z-index: 4; inset: 0; }
+.light { --color: #ffef87; position: absolute; width: 10px; height: 10px; border-radius: 50%; background: var(--color); box-shadow: 0 0 4px var(--color); transition: 400ms ease; }
+.tree-wrap.lit .light { box-shadow: 0 0 8px 3px var(--color), 0 0 20px 5px var(--color); animation: glow var(--speed,1.5s) ease-in-out var(--delay,0s) infinite alternate; }
+.gift { position: absolute; z-index: 4; bottom: 18px; width: 62px; height: 52px; border-radius: 3px; box-shadow: inset 0 -7px rgba(0,0,0,.12); }
+.gift::before { content:""; position:absolute; left:50%; top:0; width:10px; height:100%; transform:translateX(-50%); background:rgba(255,235,170,.9); }
+.gift::after { content:""; position:absolute; left:-5%; top:-7px; width:110%; height:12px; border-radius:3px; background:inherit; filter:brightness(1.12); }
+.gift-red { left:10%; background:#be3a46; transform:rotate(-3deg); }
+.gift-gold { left:44%; width:70px; height:58px; background:#d4a52b; }
+.gift-blue { right:8%; background:#4277aa; transform:rotate(3deg); }
+h1 { position:absolute; left:50%; bottom:clamp(8px,2vh,22px); width:100%; margin:0; transform:translateX(-50%); text-align:center; font-family:Georgia,serif; font-size:clamp(28px,5vw,52px); font-weight:400; letter-spacing:.06em; text-shadow:0 3px 18px rgba(255,255,255,.24); }
+@keyframes twinkle { to { transform: translateX(-50%) scale(1.08) rotate(5deg); filter: drop-shadow(0 0 20px rgba(255,214,107,.9)); } }
+@keyframes glow { to { filter:brightness(1.7); transform:scale(1.28); } }
+@media (max-height:620px) { .tree-wrap{width:min(58vw,360px);height:75vh;} .wish{top:12px;} h1{bottom:5px;} }
